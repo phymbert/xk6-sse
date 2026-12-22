@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-xk6 build --k6-version "${K6_VERSION:-v2.0.0}" --with github.com/phymbert/xk6-sse=.
+K6_VERSION="${K6_VERSION:-$(go list -m -f '{{.Version}}' go.k6.io/k6/v2)}"
+xk6 build --k6-version "$K6_VERSION" --with github.com/phymbert/xk6-sse=.
 # Keep CI independent of public SSE services and fail on any incorrect result.
 python3 - <<'PYTHON'
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

@@ -6,6 +6,17 @@ This is a k6 **community** extension maintained by the open source community. Si
 
 See the [community extensions list](https://grafana.com/docs/k6/latest/extensions/explore/#community-extensions) for other community-supported packages. The [K6 SSE Extension design](docs/design/021-sse-api.md) describes the API design.
 
+## Build from source
+
+The current development branch targets k6 v2.4.0 and requires Go 1.26.12 or newer for source builds. From a checkout of this repository:
+
+```shell
+go install go.k6.io/xk6/cmd/xk6@v1.5.3
+xk6 build --k6-version v2.4.0 --with github.com/phymbert/xk6-sse=.
+```
+
+Run `./tests.sh` to build and exercise the extension against a local SSE server. By default, the script tests the k6 version declared in `go.mod`; set `K6_VERSION` to test another version.
+
 ## Examples
 
 ```javascript
