@@ -10,12 +10,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
     - name: Set up Go
-      uses: actions/setup-go@v6
+      uses: actions/setup-go@v7
       with:
         go-version-file: go.mod
+
+    - name: Check Go modules
+      run: |
+        go mod tidy -diff
+        go mod verify
 
     - name: Go tests
       run: |
@@ -24,9 +29,7 @@ jobs:
         go vet ./...
 
     - name: Install xk6
-      run: go install go.k6.io/xk6/cmd/xk6@v1.4.12
+      run: go install go.k6.io/xk6/cmd/xk6@v1.5.3
 
     - name: Integration test from source
-      env:
-        K6_VERSION: v2.0.0
       run: ./tests.sh
